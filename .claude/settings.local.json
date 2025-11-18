@@ -1,6 +1,11 @@
 {
   "permissions": {
-    "allow": ["Skill(foerderung-recherche)", "WebSearch", "WebFetch"],
+    "allow": [
+      "Skill(foerderung-recherche)",
+      "WebSearch",
+      "WebFetch",
+      "Bash(find:*)"
+    ],
     "deny": [],
     "ask": []
   }
