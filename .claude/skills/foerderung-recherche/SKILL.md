@@ -102,13 +102,23 @@ Wann können Anträge gestellt werden?
 - `Mehrere Stichtage pro Jahr` mit Details wenn bekannt
 - `Aktuell geschlossen, nächste Runde: DATUM` wenn temporär geschlossen
 
+### 15. Status
+Aktueller Status des Förderprogramms
+- `Aktiv` - Programm läuft aktuell und nimmt Anträge entgegen
+- `Pausiert` - Temporär ausgesetzt, aber voraussichtlich wieder verfügbar
+- `Beendet` - Programm wurde dauerhaft eingestellt
+- `Geplant` - Programm wurde angekündigt, ist aber noch nicht gestartet
+- `-` wenn Status unklar oder nicht ermittelbar
+
+**Wichtig:** Prüfe auf der offiziellen Programmseite nach aktuellem Status, Hinweisen auf Aussetzung oder Beendigung
+
 ## Workflow
 
 ### Wenn der Nutzer nur einen Programmnamen nennt:
 
 1. **Recherchiere** das Programm über WebSearch
 2. **Besuche** die offizielle Programmseite mit WebFetch
-3. **Extrahiere** alle relevanten Informationen zu den 14 Klassifizierungskriterien
+3. **Extrahiere** alle relevanten Informationen zu den 15 Klassifizierungskriterien
 4. **Formatiere** die Ausgabe als Spreadsheet-Zeile (Tab-getrennt)
 5. **Schreibe** die Zeile in die Datei `foerderprogramme.tsv`
 6. **Bestätige** dem Nutzer, dass die Zeile gespeichert wurde
@@ -142,7 +152,7 @@ Alle klassifizierten Förderprogramme werden automatisch in die Datei `foerderpr
 
 2. **Header-Format:**
    ```
-   Region	Anbieter	Programm	URL	Ziel	Ausschluss	Exklusiv	Publikum	Typ	Zinssatz	Laufzeit	Fördersumme/Monat	Fördersumme	Startzeitpunkt
+   Region	Anbieter	Programm	URL	Ziel	Ausschluss	Exklusiv	Publikum	Typ	Zinssatz	Laufzeit	Fördersumme/Monat	Fördersumme	Startzeitpunkt	Status
    ```
 
 3. **Schreibe** die neue Zeile ans Ende der Datei (Append)
@@ -151,6 +161,27 @@ Alle klassifizierten Förderprogramme werden automatisch in die Datei `foerderpr
    - Zeige die hinzugefügte Zeile
    - Gib den vollständigen Dateipfad an
    - Zeige die aktuelle Anzahl der Einträge in der Datei
+
+### Datei-Sicherheit bei parallelen Instanzen:
+
+**KRITISCH:** Wenn mehrere Claude Code Instanzen gleichzeitig laufen, MUSS die Datei-Integrität gewahrt bleiben:
+
+1. **Beim Schreiben:**
+   - Lies die gesamte Datei ZUERST ein
+   - Prüfe, ob die Zeile bereits existiert (Duplikat-Check via Programm-URL)
+   - Hänge die neue Zeile an den bestehenden Inhalt an
+   - Schreibe die komplette Datei in EINEM Write-Vorgang (nicht Append-Modus bei parallelen Instanzen)
+
+2. **Alternative: Bash-Locking (empfohlen):**
+   ```bash
+   # Verwende flock für atomare Schreibvorgänge
+   flock /Users/yawn/Documents/Code/pensionhero/funding/foerderprogramme.tsv.lock \
+     bash -c 'echo "ZEILE" >> /Users/yawn/Documents/Code/pensionhero/funding/foerderprogramme.tsv'
+   ```
+
+3. **Für mehrere Programme gleichzeitig:**
+   - Verwende den `parallel-foerderung-orchestrator` Agent (siehe `.claude/agents/`)
+   - Der Orchestrator koordiniert die Schreibvorgänge zentral
 
 ### Beispiel-Bestätigung:
 
@@ -174,7 +205,7 @@ Falls die Datei nicht ins Git soll, sage dem Nutzer nach der ersten Speicherung,
 Die Ausgabe MUSS als **Tab-getrennte Zeile** formatiert sein, die direkt in ein Spreadsheet kopiert werden kann:
 
 ```
-Region[TAB]Anbieter[TAB]Programm[TAB]URL[TAB]Ziel[TAB]Ausschluss[TAB]Exklusiv[TAB]Publikum[TAB]Typ[TAB]Zinssatz[TAB]Laufzeit[TAB]Fördersumme/Monat[TAB]Fördersumme[TAB]Startzeitpunkt
+Region[TAB]Anbieter[TAB]Programm[TAB]URL[TAB]Ziel[TAB]Ausschluss[TAB]Exklusiv[TAB]Publikum[TAB]Typ[TAB]Zinssatz[TAB]Laufzeit[TAB]Fördersumme/Monat[TAB]Fördersumme[TAB]Startzeitpunkt[TAB]Status
 ```
 
 **Wichtig:**
@@ -183,11 +214,12 @@ Region[TAB]Anbieter[TAB]Programm[TAB]URL[TAB]Ziel[TAB]Ausschluss[TAB]Exklusiv[TA
 - Bei langen Texten: Zusammenfassen auf max. 100 Zeichen pro Feld
 - **Programm**: Nur der Name (ohne URL)
 - **URL**: Separate Spalte mit vollständiger URL
+- **Status**: Prüfe auf der offiziellen Seite, ob das Programm aktuell aktiv ist
 
 ### Beispiel-Output
 
 ```
-Bundesweit	KfW	ERP-Gründerkredit – StartGeld	https://www.kfw.de/inlandsfoerderung/Privatpersonen/Gr%C3%BCnden-Nachfolgen/F%C3%B6rderprodukte/ERP-Gr%C3%BCnderkredit-StartGeld-(067)/	Existenzgründer und junge Unternehmen bis 5 Jahre nach Gründung, alle Branchen	Keine Freiberufler ohne Beschäftigte	Nein	Beide	Kredit	6,25%	120	-	125000	Laufend
+Bundesweit	KfW	ERP-Gründerkredit – StartGeld	https://www.kfw.de/inlandsfoerderung/Privatpersonen/Gr%C3%BCnden-Nachfolgen/F%C3%B6rderprodukte/ERP-Gr%C3%BCnderkredit-StartGeld-(067)/	Existenzgründer und junge Unternehmen bis 5 Jahre nach Gründung, alle Branchen	Keine Freiberufler ohne Beschäftigte	Nein	Beide	Kredit	6,25%	120	-	125000	Laufend	Aktiv
 ```
 
 Nach der Tab-getrennten Zeile sollte auch eine **leserliche Zusammenfassung** bereitgestellt werden mit den wichtigsten Eckdaten.

@@ -10,7 +10,7 @@ Alle klassifizierten Förderprogramme werden automatisch in die Datei gespeicher
 
 ## Spreadsheet Header (Spalten)
 ```
-Region	Anbieter	Programm	Ziel	Ausschluss	Exklusiv	Publikum	Typ	Zinssatz	Laufzeit	Fördersumme/Monat	Fördersumme	Startzeitpunkt
+Region	Anbieter	Programm	URL	Ziel	Ausschluss	Exklusiv	Publikum	Typ	Zinssatz	Laufzeit	Fördersumme/Monat	Fördersumme	Startzeitpunkt	Status
 ```
 
 ## Felder-Referenz (Kurzform)
@@ -19,7 +19,8 @@ Region	Anbieter	Programm	Ziel	Ausschluss	Exklusiv	Publikum	Typ	Zinssatz	Laufzeit
 |------|--------|-----------|
 | **Region** | Text | `Bundesweit`, `Bayern`, `Sachsen`, `EU`, `EU/Deutschland` |
 | **Anbieter** | Text | `KfW`, `SAB`, `BAFA`, `LfA`, `NBank` |
-| **Programm** | Link | `[ERP-Gründerkredit](https://...)` oder nur URL |
+| **Programm** | Text (nur Name) | `ERP-Gründerkredit – StartGeld`, `EXIST-Gründerstipendium` |
+| **URL** | Vollständige URL | `https://www.kfw.de/...`, `https://www.exist.de/...` |
 | **Ziel** | Text (max 100 Zeichen) | `Innovative KMU im Technologiebereich` |
 | **Ausschluss** | Text oder `-` | `Keine Unternehmen in Schwierigkeiten` oder `-` |
 | **Exklusiv** | `Ja`, `Nein`, `Teilweise` | `Nein` (kombinierbar) |
@@ -30,18 +31,20 @@ Region	Anbieter	Programm	Ziel	Ausschluss	Exklusiv	Publikum	Typ	Zinssatz	Laufzeit
 | **Fördersumme/Monat** | Zahl (EUR) oder `-` | `1500`, `-` |
 | **Fördersumme** | Zahl oder Text | `500000`, `45% der Kosten, max. 500000`, `Bis zu 2000000` |
 | **Startzeitpunkt** | Text | `Laufend`, `01.03.2025`, `Stichtag: 15.06.2025`, `Mehrere Stichtage` |
+| **Status** | `Aktiv`, `Pausiert`, `Beendet`, `Geplant`, `-` | `Aktiv`, `Pausiert` |
 
 ## Vollständige Beispiele
 
 ### Beispiel 1: KfW-Kredit
 ```
-Bundesweit	KfW	[ERP-Gründerkredit – StartGeld](https://www.kfw.de/067)	Existenzgründer und junge Unternehmen bis 5 Jahre, alle Branchen	Keine Freiberufler ohne Beschäftigte	Nein	Beide	Kredit	6,25%	120	-	125000	Laufend
+Bundesweit	KfW	ERP-Gründerkredit – StartGeld	https://www.kfw.de/inlandsfoerderung/Unternehmen/Gr%C3%BCnden-Nachfolgen/F%C3%B6rderprodukte/ERP-Gr%C3%BCnderkredit-StartGeld-(067)/	Existenzgründer und junge Unternehmen bis 5 Jahre, alle Branchen	Keine Freiberufler ohne Beschäftigte	Nein	Beide	Kredit	6,25%	120	-	125000	Laufend	Aktiv
 ```
 
 **Lesbare Form:**
 - **Region:** Bundesweit
 - **Anbieter:** KfW
 - **Programm:** ERP-Gründerkredit – StartGeld
+- **URL:** https://www.kfw.de/inlandsfoerderung/Unternehmen/Gr%C3%BCnden-Nachfolgen/F%C3%B6rderprodukte/ERP-Gr%C3%BCnderkredit-StartGeld-(067)/
 - **Zielgruppe:** Existenzgründer und junge Unternehmen (bis 5 Jahre nach Gründung), alle Branchen
 - **Ausschlüsse:** Keine Freiberufler ohne Beschäftigte
 - **Exklusiv:** Nein (kombinierbar mit anderen Förderungen)
@@ -52,16 +55,18 @@ Bundesweit	KfW	[ERP-Gründerkredit – StartGeld](https://www.kfw.de/067)	Existe
 - **Fördersumme monatlich:** - (nicht relevant)
 - **Fördersumme gesamt:** 125.000 EUR
 - **Startzeitpunkt:** Laufend
+- **Status:** Aktiv
 
 ### Beispiel 2: EXIST-Gründerstipendium
 ```
-Bundesweit	EXIST	[EXIST-Gründerstipendium](https://www.exist.de/gruenderstipendium)	Innovative technologieorientierte oder wissensbasierte Gründungsvorhaben	Keine rein kommerziellen Projekte ohne Innovation	Teilweise	Individuum	Stipendium	-	12	3000	36000	Mehrere Stichtage pro Jahr
+Bundesweit	EXIST	EXIST-Gründerstipendium	https://www.exist.de/EXIST/Navigation/DE/Gruendungsfoerderung/EXIST-Gruenderstipendium/exist-gruenderstipendium.html	Innovative technologieorientierte oder wissensbasierte Gründungsvorhaben	Keine rein kommerziellen Projekte ohne Innovation	Teilweise	Individuum	Stipendium	-	12	3000	36000	Mehrere Stichtage pro Jahr	Aktiv
 ```
 
 **Lesbare Form:**
 - **Region:** Bundesweit
 - **Anbieter:** EXIST (Bundesministerium für Wirtschaft)
 - **Programm:** EXIST-Gründerstipendium
+- **URL:** https://www.exist.de/EXIST/Navigation/DE/Gruendungsfoerderung/EXIST-Gruenderstipendium/exist-gruenderstipendium.html
 - **Zielgruppe:** Innovative technologieorientierte oder wissensbasierte Gründungsvorhaben aus Hochschulen
 - **Ausschlüsse:** Keine rein kommerziellen Projekte ohne Innovationsgrad
 - **Exklusiv:** Teilweise (Kombination mit anderen Förderungen eingeschränkt)
@@ -72,16 +77,18 @@ Bundesweit	EXIST	[EXIST-Gründerstipendium](https://www.exist.de/gruenderstipend
 - **Fördersumme monatlich:** 3.000 EUR (je nach Qualifikation 1.000-3.000 EUR)
 - **Fördersumme gesamt:** 36.000 EUR (Durchschnitt)
 - **Startzeitpunkt:** Mehrere Stichtage pro Jahr (Antrag über Hochschule)
+- **Status:** Aktiv
 
 ### Beispiel 3: EFRE Technologieförderung Sachsen
 ```
-Sachsen	SAB	[EFRE/JTF Technologieförderung – Einzelprojekt-Modul](https://www.sab.sachsen.de/efre-technologie)	KMU mit F&E-Projekten zur Entwicklung innovativer Produkte/Verfahren	Großunternehmen, reine Handelsunternehmen	Ja	Firma	Zuschuss	-	-	-	45% der Kosten, max. 500000	Laufend
+Sachsen	SAB	EFRE/JTF Technologieförderung – Einzelprojekt-Modul	https://www.sab.sachsen.de/foerderprogramme/efre-jtf-technologiefoerderung	KMU mit F&E-Projekten zur Entwicklung innovativer Produkte/Verfahren	Großunternehmen, reine Handelsunternehmen	Ja	Firma	Zuschuss	-	-	-	45% der Kosten, max. 500000	Laufend	Aktiv
 ```
 
 **Lesbare Form:**
 - **Region:** Sachsen
 - **Anbieter:** SAB (Sächsische Aufbaubank)
 - **Programm:** EFRE/JTF Technologieförderung – Einzelprojekt-Modul
+- **URL:** https://www.sab.sachsen.de/foerderprogramme/efre-jtf-technologiefoerderung
 - **Zielgruppe:** KMU mit Forschungs- und Entwicklungsprojekten zur Entwicklung innovativer Produkte/Verfahren
 - **Ausschlüsse:** Großunternehmen, reine Handelsunternehmen
 - **Exklusiv:** Ja (keine Kombination mit anderen staatlichen Beihilfen für dasselbe Vorhaben)
@@ -92,6 +99,7 @@ Sachsen	SAB	[EFRE/JTF Technologieförderung – Einzelprojekt-Modul](https://www
 - **Fördersumme monatlich:** - (einmalige Auszahlung nach Projektabschluss)
 - **Fördersumme gesamt:** 45% der förderfähigen Kosten, maximal 500.000 EUR
 - **Startzeitpunkt:** Laufend (Antrag vor Projektbeginn erforderlich)
+- **Status:** Aktiv
 
 ## Häufige Werte-Listen
 
@@ -145,6 +153,7 @@ Bei der Recherche eines Förderprogramms prüfen:
 
 - [ ] Offizielle Programmseite gefunden
 - [ ] Aktuelle Förderkonditionen (Datum prüfen!)
+- [ ] **Status des Programms geprüft** (Aktiv/Pausiert/Beendet/Geplant)
 - [ ] Zielgruppe klar definiert
 - [ ] Ausschlusskriterien identifiziert
 - [ ] Kombinierbarkeit mit anderen Programmen geklärt

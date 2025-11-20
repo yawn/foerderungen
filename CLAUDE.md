@@ -14,10 +14,10 @@ The repository uses a custom Claude Code skill called **`foerderung-recherche`**
 
 **What the skill does:**
 - Researches funding programs via web search
-- Extracts and classifies information according to 14 standardized criteria
+- Extracts and classifies information according to 15 standardized criteria
 - Automatically writes results to `foerderprogramme.tsv` in tab-separated format
 
-**The 14 classification criteria are:**
+**The 15 classification criteria are:**
 1. Region (Bundesweit, specific Bundesland, or EU)
 2. Anbieter (provider organization, e.g., KfW, SAB, BAFA)
 3. Programm (program name, text only)
@@ -32,6 +32,7 @@ The repository uses a custom Claude Code skill called **`foerderung-recherche`**
 12. Fördersumme/Monat (monthly funding amount)
 13. Fördersumme (total funding amount)
 14. Startzeitpunkt (when applications can be submitted)
+15. Status (Aktiv, Pausiert, Beendet, Geplant, or `-` if unknown)
 
 ### Data File: `foerderprogramme.tsv`
 
@@ -41,6 +42,14 @@ The repository uses a custom Claude Code skill called **`foerderung-recherche`**
 - **Write mode:** APPEND ONLY - never overwrite existing data
 - **Header:** Written only once when file is created or empty
 - **Concurrency:** See parallel execution section below
+
+**File safety for parallel instances:**
+When multiple Claude Code instances run simultaneously, data integrity MUST be preserved:
+1. Read the entire file first before writing
+2. Check for duplicates (via program URL)
+3. Append new line to existing content
+4. Write the complete file in ONE operation (or use `flock` for atomic writes)
+5. For bulk processing, ALWAYS use the `parallel-foerderung-orchestrator` agent
 
 ### Parallel Execution Agent
 
@@ -80,7 +89,7 @@ The repository includes a specialized agent (`parallel-foerderung-orchestrator`)
 When a user mentions a funding program name or asks about a specific program:
 1. The `foerderung-recherche` skill activates automatically
 2. Research the program via WebSearch and WebFetch
-3. Extract all 14 criteria
+3. Extract all 15 criteria
 4. Output tab-separated line
 5. Append to `foerderprogramme.tsv`
 6. Confirm to user with file path and total entry count
@@ -108,6 +117,7 @@ When a user asks "what funding programs exist for X?":
 4. **Separate URL field** - program name and URL must be in separate columns
 5. **No line breaks** within TSV fields
 6. **UTF-8 encoding** for proper German character support
+7. **Check program status** on official page - mark as Aktiv, Pausiert, Beendet, or Geplant
 
 ## Research Sources Priority
 
